@@ -175,9 +175,9 @@ class ValidationUnitTest(
         if (testCase.contains("Mobile") || testCase.contains("_Digit")) {
             val result = validateUsername(input)
             if (expectedResult) {
-                assertTrue(result, "Expected valid username for: $testCase with input: $input")
+                assertTrue("Expected valid username for: $testCase with input: $input", result)
             } else {
-                assertFalse(result, "Expected invalid username for: $testCase with input: $input")
+                assertFalse("Expected invalid username for: $testCase with input: $input", result)
             }
         }
     }
@@ -188,9 +188,9 @@ class ValidationUnitTest(
         if (testCase.contains("Password")) {
             val result = validatePassword(input)
             if (expectedResult) {
-                assertTrue(result, "Expected valid password for: $testCase with input: $input")
+                assertTrue("Expected valid password for: $testCase with input: $input", result)
             } else {
-                assertFalse(result, "Expected invalid password for: $testCase with input: $input")
+                assertFalse("Expected invalid password for: $testCase with input: $input", result)
             }
         }
     }

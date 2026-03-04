@@ -2,6 +2,7 @@ package com.example.mvp_android_app
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -62,7 +63,7 @@ class LoginScreenTest {
 
     @Test
     fun testLoginButtonIsDisplayed() {
-        composeTestRule.onNodeWithText("Login").assertExists()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).assertExists()
     }
 
     // ============ FUNCTIONAL TESTS - VALID INPUTS ============
@@ -78,7 +79,7 @@ class LoginScreenTest {
             .performTextInput("Pass12")
 
         // Click login
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         // Verify navigation to HomeActivity
         Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
@@ -92,7 +93,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Test@1")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
     }
@@ -105,7 +106,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Test^1")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
     }
@@ -118,7 +119,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Test_1")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
     }
@@ -131,7 +132,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Password1234") // 12 characters
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
     }
@@ -144,9 +145,9 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("My@Pass_1")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
-        Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.name))
+        Intents.intended(IntentMatchers.hasComponent(HomeActivity::class.java.name))
     }
 
     // ============ FUNCTIONAL TESTS - INVALID INPUTS ============
@@ -159,7 +160,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         // Should show error and not navigate
         composeTestRule.onNodeWithText("Enter valid 10 digit Indian mobile number")
@@ -174,7 +175,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Enter valid 10 digit Indian mobile number")
             .assertExists()
@@ -188,7 +189,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Enter valid 10 digit Indian mobile number")
             .assertExists()
@@ -202,7 +203,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pas1") // 4 characters
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -216,7 +217,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Password12345") // 13 characters
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -230,7 +231,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("1Password")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -244,7 +245,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("@Password1")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -258,7 +259,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Password")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -272,7 +273,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("123456")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -286,7 +287,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass!123")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Password: 6-12 chars, alphanumeric, @^_ only, starts with letter")
             .assertExists()
@@ -294,7 +295,7 @@ class LoginScreenTest {
 
     @Test
     fun testLoginWithBothFieldsEmpty() {
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         composeTestRule.onNodeWithText("Enter valid 10 digit Indian mobile number")
             .assertExists()
@@ -368,7 +369,7 @@ class LoginScreenTest {
         composeTestRule.onNodeWithText("Mobile Number (10 digits)")
             .performTextInput("123")
 
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
 
         // See error
         composeTestRule.onNodeWithText("Enter valid 10 digit Indian mobile number")
@@ -398,7 +399,7 @@ class LoginScreenApiLevelTest {
             .performTextInput("9876543210")
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
     }
 
     @Test
@@ -409,7 +410,7 @@ class LoginScreenApiLevelTest {
             .performTextInput("9876543210")
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
     }
 
     @Test
@@ -420,7 +421,7 @@ class LoginScreenApiLevelTest {
             .performTextInput("9876543210")
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
     }
 
     @Test
@@ -431,6 +432,6 @@ class LoginScreenApiLevelTest {
             .performTextInput("9876543210")
         composeTestRule.onNodeWithText("Password")
             .performTextInput("Pass12")
-        composeTestRule.onNodeWithText("Login").performClick()
+        composeTestRule.onNode(hasClickAction() and androidx.compose.ui.test.hasText("Login")).performClick()
     }
 }
